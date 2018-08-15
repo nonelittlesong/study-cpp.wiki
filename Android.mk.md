@@ -28,6 +28,7 @@ include $(BUILD_SHARED_LIBRARY)
 $(call import-module, ...)
 ```
 include &(CLEAR_VARS) 与 include &（**_LIBRARY)之间是编译的一个目标。  
+include &（CLEAR_VARS)这个清理动作是必须的，因为所有的编译控制文件由同一个GNU Make解析和执行，其变量是全局的
 ## **_LIBRARY
 **PREBUILT_SHARED_LIBRARY:** 已编译的共享库.so  
 **PREBUILT_STATIC_LIBRARY:** 已编译的静态库.a  
