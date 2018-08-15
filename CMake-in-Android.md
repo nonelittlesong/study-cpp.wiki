@@ -1,5 +1,32 @@
 **参考：**  
 https://www.jianshu.com/p/6332418b12b1  
+## build.gradle
+```
+android {
+    ...
+    defaultConfig {
+        ...
+        externalNativeBuild {
+            cmake {
+                cppFlags "-frtti -fexceptions"
+                arguments "-DANDROID_ARM_NEON=TRUE"
+            }
+        }
+    }
+    buildTypes {
+        ...
+    }
+    externalNativeBuild {
+        cmake {
+            path "CMakeLists.txt"
+        }
+    }
+}
+...
+```
+由于CMake的命令集成在了externalNativeBuild中，所以在gradle中有2个地方配置CMake  
+defaultConfig外面的externalNativeBuild - cmake，指明了CMakeList.txt的路径  
+defaultConfig里面的externalNativeBuild - cmake，主要填写CMake的命令参数。即由arguments中的参数最后转化成一个可执行的CMake的命令  
 ## 步骤
   * 引用第三方库
   * 创建自己的库
