@@ -49,6 +49,12 @@ Build System会自动添加适当的前缀和后缀。例如，foo，要产生�
 告诉连接器，需要链接的第三方库  
 ## LOCAL_LDLIBS
 告诉连接器，需要链接的系统库  
+## LOCAL_CFLAGS
+一个可选的设置，在编译C/C++ source 时添加如Flags。  
+用来附加编译选项。 注意：不要尝试在此处修改编译的优化选项和Debug等级。它会通过您Application.mk中的信息自动指定。  
+也可以指定include 目录通过：LOCAL_CFLAGS += -I<path>。 这个方法比使用LOCAL_C_INCLUDES要好。因为这样也可以被ndk-debug使用。  
+## LOCAL_CPPFLAGS
+C++ Source 编译时添加的C Flags。这些Flags将出现在LOCAL_CFLAGS flags 的后面。  
 ## $(call import-module, ...)
 ...表示一个包含Android.mk的路径，他的意思是，当我们需要用到这个Android.mk生成的.so或.a时，  
 我们需要先编译该Android.mk所对应的工程，让它生成我们想要的库。  
