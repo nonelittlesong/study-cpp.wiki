@@ -1,27 +1,27 @@
 # 内容：
-作者：NVision  
-链接：https://www.jianshu.com/p/02bc60e9d471  
-來源：简书  
-简书著作权归作者所有，任何形式的转载都请联系作者获得授权并注明出处。  
 ```
 LOCAL_PATH := $(call my-dir)
 
 // 包含第三方库my_lib
+NCNN_INSTALL_PATH := /home/nihui/osd/ncnn/ncnn-android-lib
 include $(CLEAR_VARS)
-LOCAL_MODULE :=  my_lib
-LOCAL_SRC_FILES := /path_to_my_project/thirdparty/src/libmy_lib.so
-include $(PREBUILT_SHARED_LIBRARY)
+LOCAL_MODULE := ncnn
+LOCAL_SRC_FILES := $(NCNN_INSTALL_PATH)/$(TARGET_ARCH_ABI)/libncnn.a
+include $(PREBUILT_STATIC_LIBRARY)
 
 // 设置工程编译
 include $(CLEAR_VARS)
-LOCAL_MODULE := my_project
-LOCAL_LDLIBS  := -landroid -lm -lz ..
-LOCAL_SHARED_LIBRARIES : = my_lib
-LOCAL_CFLAGS :=  -fexceptions -frtti ..
-LOCAL_C_INCLUDES : = /path_to_my_project/thirdparty/include /path_to_project/. /path_to_system/*/include
-LOCAL_CPPFLAGS += -std=c++11
-LOCAL_PATH : = /path_to_my_project/.
-LOCAL_SRC_FILES := /path_to_my_project/main.cc
+LOCAL_MODULE := squeezencnn
+LOCAL_SRC_FILES := squeezencnn_jni.cpp
+LOCAL_C_INCLUDES := $(NCNN_INSTALL_PATH)/include
+LOCAL_STATIC_LIBRARIES := ncnn
+LOCAL_CFLAGS := -O2 -fvisibility=hidden -fomit-frame-pointer -fstrict-aliasing -ffunction-sections -fdata-sections -ffast-math
+LOCAL_CPPFLAGS := -O2 -fvisibility=hidden -fvisibility-inlines-hidden -fomit-frame-pointer -fstrict-aliasing -ffunction-sections -fdata-sections -ffast-math
+LOCAL_LDFLAGS += -Wl,--gc-sections
+LOCAL_CFLAGS += -fopenmp
+LOCAL_CPPFLAGS += -fopenmp
+LOCAL_LDFLAGS += -fopenmp
+LOCAL_LDLIBS := -lz -llog -ljnigraphics
 include $(BUILD_SHARED_LIBRARY)
 
 // 导入其他.mk工程
