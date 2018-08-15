@@ -28,7 +28,7 @@ include $(BUILD_SHARED_LIBRARY)
 $(call import-module, ...)
 ```
 include &(CLEAR_VARS) 与 include &（**_LIBRARY)之间是编译的一个目标。  
-include &（CLEAR_VARS)这个清理动作是必须的，因为所有的编译控制文件由同一个GNU Make解析和执行，其变量是全局的
+include &（CLEAR_VARS)这个清理动作是必须的，因为所有的编译控制文件由同一个GNU Make解析和执行，其变量是全局的。清理后避免互相影响。
 ## **_LIBRARY
 **PREBUILT_SHARED_LIBRARY:** 已编译的共享库.so  
 **PREBUILT_STATIC_LIBRARY:** 已编译的静态库.a  
@@ -36,7 +36,8 @@ include &（CLEAR_VARS)这个清理动作是必须的，因为所有的编译控
 **BUILD_STATIC_LIBRARY:** 编译生成静态库.a  
 **BUILD_EXECUTABLE:** 编译为Native C可执行程序
 ## LOCAL_MODULE
-编译后库的名称  
+编译后库的名称。模块必须定义，以表示Android.mk中的每一个模块。名字必须唯一且不包含空格。  
+Build System会自动添加适当的前缀和后缀。例如，foo，要产生动态库，则生成libfoo.so. 但请注意：如果模块名被定为：libfoo.则生成libfoo.so. 不再加前缀。  
 ## LOCAL_SRC_FILES
 库或源码的路径  
 ## LOCAL_C_INCLUDES
