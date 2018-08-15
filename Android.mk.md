@@ -31,9 +31,9 @@ $(call import-module, ...)
 ```
 include &(CLEAR_VARS) 与 include &（**_LIBRARY)之间是编译的一个目标。  
 include &（CLEAR_VARS)这个清理动作是必须的，因为所有的编译控制文件由同一个GNU Make解析和执行，其变量是全局的。清理后避免互相影响。
-## **_LIBRARY
-**PREBUILT_SHARED_LIBRARY:** 已编译的共享库.so。此时模块的LOCAL_SRC_FILES应该被指定为一个预先编译好的动态库，而非source file。
-**PREBUILT_STATIC_LIBRARY:** 已编译的静态库.a。同上。
+## **_LIBRARY  
+**PREBUILT_SHARED_LIBRARY:** 已编译的共享库.so。此时模块的LOCAL_SRC_FILES应该被指定为一个预先编译好的动态库，而非source file。  
+**PREBUILT_STATIC_LIBRARY:** 已编译的静态库.a。同上。  
 **BUILD_SHARED_LIBRARY:** 编译生成共享库.so  
 **BUILD_STATIC_LIBRARY:** 编译生成静态库.a  
 **BUILD_EXECUTABLE:** 编译为Native C可执行程序
