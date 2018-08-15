@@ -32,7 +32,8 @@ include &(CLEAR_VARS) 与 include &（**_LIBRARY)之间是编译的一个目标�
 **PREBUILT_SHARED_LIBRARY:** 已编译的共享库.so  
 **PREBUILT_STATIC_LIBRARY:** 已编译的静态库.a  
 **BUILD_SHARED_LIBRARY:** 编译生成共享库.so  
-**BUILD_STATIC_LIBRARY:** 编译生成静态库.a  
+**BUILD_STATIC_LIBRARY:** 编译生成静态库.a 
+**BUILD_EXECUTABLE:** 编译为Native C可执行程序
 ## LOCAL_MODULE
 编译后库的名称  
 ## LOCAL_SRC_FILES
