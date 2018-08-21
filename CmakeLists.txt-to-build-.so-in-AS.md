@@ -92,3 +92,9 @@ cmake_minimum_required(VERSION 3.4.1)
 message(STATUS "execute CMakeLists")
 ```
 然后运行后在 .externalNativeBuild/cmake/debug/{abi}/cmake_build_output.txt  
+## 设置输出路径
+```
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/src/main/jniLibs/${ANDROID_ABI})
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/src/main/lib/${ANDROID_ABI})
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/src/main/jniLibs/${ANDROID_ABI})
+```
