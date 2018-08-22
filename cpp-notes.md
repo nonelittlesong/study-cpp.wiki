@@ -25,3 +25,17 @@ int color = blue;
 band = 3; // invalid
 color = 3 + red;
 ```
+强制类型转换  
+```c++
+band = spectrum(3); // valid
+band = spectrum(40003); // undefined
+```
+可以创建多个值相同的枚举量  
+```c++
+enum {zero, null = 0, one, numero_uno = 1}
+```
+取值范围  
+***
+上界m = min{m>max, m = 2^i}  
+下界n = min > 0? 0 ： max{n<min, n = -2^i}  
+***
