@@ -38,3 +38,13 @@ enum {zero, null = 0, one, numero_uno = 1}
 >上界m = min{m>max, m = 2^i}  
 >下界n = min > 0? 0 ： max{n<min, n = -2^i}  
 ## Pointer
+**声明**  
+```c++
+// 下面的声明创建一个指针p1和一个int变量p2
+int *p1, p2; // 或int* p1, p2;
+```
+**给指针赋整值**  
+```c++
+int *pt;
+pt = (int *)0xB8000000;
+```
