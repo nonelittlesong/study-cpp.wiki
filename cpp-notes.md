@@ -37,3 +37,4 @@ enum {zero, null = 0, one, numero_uno = 1}
 取值范围  
 >上界m = min{m>max, m = 2^i}  
 >下界n = min > 0? 0 ： max{n<min, n = -2^i}  
+## Pointer
