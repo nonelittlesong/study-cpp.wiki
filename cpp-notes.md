@@ -1,5 +1,5 @@
 # cpp notes
-## string
+## 1. string
 ```c++
 #include <string>
 using namespace std;
@@ -12,7 +12,7 @@ int len1 = str1.size();
 int len2 = strlen(str2);
 ```
 #### string类IO
-## struct
+## 2. struct
 #### union
 共用体的长度为其最大成员的长度。  
 #### enum
@@ -37,7 +37,7 @@ enum {zero, null = 0, one, numero_uno = 1}
 取值范围  
 >上界m = min{m>max, m = 2^i}  
 >下界n = min > 0? 0 ： max{n<min, n = -2^i}  
-## Pointer
+## 3. Pointer
 **声明**  
 ```c++
 // 下面的声明创建一个指针p1和一个int变量p2
@@ -54,3 +54,4 @@ pt = (int *)0xB8000000;
 * 只能delete**空指针**和**由new分配的内存**。
 * 不能使用sizeof运算符得到new[]动态分配的数组的大小。（得到指针本身大小）
 
+## 4. Class
