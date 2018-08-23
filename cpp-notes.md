@@ -51,4 +51,5 @@ pt = (int *)0xB8000000;
 **new/delete**  
 * new从被称为堆（heap）的内存区域分配内存。  
 * 不要释放已释放的内存（undefined）。
-* 只能delete*空指针*和*由new分配的内存*。
+* 只能delete**空指针**和**由new分配的内存**。
+
