@@ -1,6 +1,8 @@
 **参考：**  
-https://www.jianshu.com/p/6332418b12b1  
-https://blog.csdn.net/u012528526/article/details/80647537  
+* https://www.jianshu.com/p/6332418b12b1  
+* https://blog.csdn.net/u012528526/article/details/80647537  
+* https://cmake.org/cmake/help/v3.6/manual/cmake-commands.7.html
+
 ## build.gradle
 ```
 android {
