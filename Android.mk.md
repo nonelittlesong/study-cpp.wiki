@@ -1,5 +1,6 @@
 **参考：**  
-http://www.cnblogs.com/wainiwann/p/3837936.html
+http://www.cnblogs.com/wainiwann/p/3837936.html  
+https://github.com/nonelittlesong/study-java/wiki/jni  
 # 内容：
 ```
 LOCAL_PATH := $(call my-dir)
