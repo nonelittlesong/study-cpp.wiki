@@ -69,7 +69,7 @@ target_link_libraries(hello-libs
                       log)
 ```
 ## 怎么指定C++标准？
-在build_gradle中，配置cppFlags -std  
+在build.gradle中，配置cppFlags -std  
 ```
 externalNativeBuild {
   cmake {
